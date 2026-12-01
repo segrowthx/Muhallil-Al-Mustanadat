@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — mirrored 1:1 from the Figma file
+ * "Muhallil al-Mustanadat — UI/UX Design (Phase 1)", page "Foundations & Components".
+ * Primitives → semantic "Color/Light" variables → Tailwind theme names.
+ * The accent blue and logo mark are placeholders until the owner supplies brand assets.
+ */
+:root {
+  /* Primitives */
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f7f9;
+  --neutral-100: #eef1f5;
+  --neutral-200: #d9dee7;
+  --neutral-400: #aeb7c5;
+  --neutral-600: #6b7280;
+  --neutral-700: #4b5563;
+  --neutral-900: #111827;
+  --blue-50: #e8eefd;
+  --blue-600: #1f4fd8;
+  --blue-700: #1a42b4;
+  --green-50: #e6f5ec;
+  --green-700: #13804a;
+  --amber-50: #fff4db;
+  --amber-700: #8a5300;
+  --red-50: #fdecea;
+  --red-700: #b42318;
+}
+
+@theme {
+  /* Semantic colours (Figma collection "Color", mode "Light") */
+  --color-app: var(--neutral-50); /* bg/app */
+  --color-surface: var(--neutral-0); /* bg/surface */
+  --color-sunken: var(--neutral-100); /* bg/sunken */
+  --color-line: var(--neutral-200); /* border/default */
+  --color-line-strong: var(--neutral-400); /* border/strong */
+  --color-ink: var(--neutral-900); /* text/primary */
+  --color-ink-2: var(--neutral-700); /* text/secondary */
+  --color-muted: var(--neutral-600); /* text/muted */
+  --color-on-accent: var(--neutral-0); /* text/on-accent */
+  --color-accent: var(--blue-600); /* accent/default */
+  --color-accent-hover: var(--blue-700); /* accent/hover */
+  --color-accent-subtle: var(--blue-50); /* accent/subtle */
+  --color-success: var(--green-700);
+  --color-success-bg: var(--green-50);
+  --color-processing: var(--amber-700);
+  --color-processing-bg: var(--amber-50);
+  --color-danger: var(--red-700);
+  --color-danger-bg: var(--red-50);
+  --color-scrim: rgb(17 24 39 / 0.4);
+
+  /* Radius (Figma "Spacing & Radius") — spacing uses Tailwind's 4px scale, which matches space/1…12 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Effect styles */
+  --shadow-card: 0 2px 8px rgb(17 24 39 / 0.08);
+  --shadow-overlay: 0 8px 24px rgb(17 24 39 / 0.16);
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-noto-arabic), "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Text styles — size / line-height / weight from Figma */
+  --text-display: 28px;
+  --text-display--line-height: 36px;
+  --text-display--font-weight: 600;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 13px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-ar-heading: 20px;
+  --text-ar-heading--line-height: 32px;
+  --text-ar-heading--font-weight: 600;
+  --text-ar-body: 15px;
+  --text-ar-body--line-height: 26px;
+  --text-ar-body--font-weight: 400;
+
+  --animate-dot: dot 1.2s ease-in-out infinite;
+  --animate-slide-in: slide-in 200ms ease-out;
+  --animate-fade-in: fade-in 150ms ease-out;
+
+  @keyframes dot {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-2px); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Splash / intro animations */
+  --animate-splash-in: splash-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-splash-out: splash-out 420ms ease-in both;
+  --animate-pop: pop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-drop: drop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-from-right: from-right 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-from-left: from-left 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-progress: progress linear both;
+  --animate-float: float 3.2s ease-in-out infinite;
+  --animate-fade-out: fade-out 240ms ease-in both;
+
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  @keyframes splash-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes splash-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.03); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes from-right {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes from-left {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Returning visitors in the same browser session skip the intro before first paint */
+html[data-splash="seen"] [data-splash-root] {
+  display: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-app);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Arabic script: correct shaping needs no letter-spacing and an Arabic-capable face */
+:lang(ar) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* Visible keyboard focus everywhere (PRD 7.4) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
